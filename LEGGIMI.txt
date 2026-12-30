@@ -1,0 +1,28 @@
+TEANO GAME - versione web (HTML5, Godot 4.3)
+=============================================
+
+File della build: index.html, index.js, index.wasm, index.pck e altri.
+
+OPZIONE A - GitHub Pages (consigliato)
+1. Apri il repository su GitHub -> Settings -> Pages
+2. In "Build and deployment" scegli "Deploy from a branch"
+3. Seleziona questo branch (vibe/web-gioco-8b1afc) e cartella "/ (root)"
+4. Salva: dopo circa un minuto il gioco sarà online su
+   https://mariomlzzl.github.io/Teano-Game/
+
+OPZIONE B - server locale
+1. Scarica tutti i file di questo branch in una cartella
+2. Dalam CARTELLA esegui:  python3 -m http.server 8000
+3. Apri nel browser:  http://localhost:8000
+
+IMPORTANTE: la build va servita via HTTP, non aprirere index.html
+con doppio clic (file:// non funziona per WebAssembly).
+
+COMANDI
+- PC: W/S accelera-frena, A/D sterza, Space freno a mano, mouse guarda
+- Telefono: joystick a sinistra (accelerazione/sterzata), swipe a destra
+  per guardare, pulsante FRENO in basso a destra
+
+MONUMENTI IN GIOCO
+Cattedrale di San Clemente, Teatro Romano, Porta Roma, Basilica San Paride,
+Santuario di Santa Reparata e altri, con etichette con il nome.
