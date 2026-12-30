@@ -12,16 +12,24 @@ const MOUSE_SENSITIVITY := 0.0025
 
 var pitch := -0.2
 
+var touch_move := Vector2.ZERO
+var touch_jump := false
+var touch_sprint := false
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func apply_look(rel: Vector2) -> void:
+	camera_pivot.rotate_y(-rel.x * MOUSE_SENSITIVITY)
+	pitch = clampf(pitch - rel.y * MOUSE_SENSITIVITY, -1.1, 0.4)
+	camera.rotation.x = pitch
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		camera_pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
-		pitch = clampf(pitch - event.relative.y * MOUSE_SENSITIVITY, -1.1, 0.4)
-		camera.rotation.x = pitch
+		apply_look(event.relative)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -31,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
-	elif Input.is_physical_key_pressed(KEY_SPACE):
+	elif Input.is_physical_key_pressed(KEY_SPACE) or touch_jump:
 		velocity.y = JUMP_VELOCITY
 
 	var input_dir := Vector2.ZERO
@@ -44,9 +52,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_physical_key_pressed(KEY_D):
 		input_dir.x += 1.0
 	input_dir = input_dir.normalized()
+	if touch_move.length_squared() > 0.01:
+		input_dir = touch_move.limit_length(1.0)
 
 	var speed := SPEED
-	if Input.is_physical_key_pressed(KEY_SHIFT):
+	if Input.is_physical_key_pressed(KEY_SHIFT) or touch_sprint:
 		speed *= SPRINT_MULTIPLIER
 
 	var direction := Vector3.ZERO

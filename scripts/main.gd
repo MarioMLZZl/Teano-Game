@@ -3,6 +3,7 @@ extends Node3D
 ## and spawns the player on the street nearest to the city center.
 
 const CityBuilder := preload("res://scripts/city_builder.gd")
+const TouchControls := preload("res://scripts/touch_controls.gd")
 
 @onready var player: CharacterBody3D = $Player
 
@@ -19,6 +20,10 @@ func _ready() -> void:
 	CityBuilder.build(self, data)
 	_setup_ui()
 	_spawn_player(data)
+	var touch := TouchControls.new()
+	touch.name = "TouchControls"
+	touch.player = player
+	add_child(touch)
 
 
 func _process(_delta: float) -> void:
