@@ -1,11 +1,10 @@
 extends Node3D
-## Teano Game: builds the environment, the city from OpenStreetMap data
-## and spawns the player on the street nearest to the city center.
+## Teano Game: guida in terza persona per la città di Teano generata da OpenStreetMap.
 
 const CityBuilder := preload("res://scripts/city_builder.gd")
 const TouchControls := preload("res://scripts/touch_controls.gd")
 
-@onready var player: CharacterBody3D = $Player
+@onready var car: CharacterBody3D = $Car
 
 var _pos_label: Label
 
@@ -19,16 +18,17 @@ func _ready() -> void:
 		return
 	CityBuilder.build(self, data)
 	_setup_ui()
-	_spawn_player(data)
+	_spawn_car(data)
 	var touch := TouchControls.new()
 	touch.name = "TouchControls"
-	touch.player = player
+	touch.player = car
+	touch.driving = true
 	add_child(touch)
 
 
 func _process(_delta: float) -> void:
 	if _pos_label != null:
-		_pos_label.text = "X %.0f   Z %.0f" % [player.position.x, player.position.z]
+		_pos_label.text = "X %.0f   Z %.0f" % [car.position.x, car.position.z]
 
 
 func _load_city_data() -> Dictionary:
@@ -52,6 +52,10 @@ func _setup_environment() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 0.6
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.75, 0.80, 0.85)
+	env.fog_light_energy = 0.6
+	env.fog_density = 0.004
 	world_env.environment = env
 	add_child(world_env)
 
@@ -88,7 +92,7 @@ func _setup_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var help := Label.new()
-	help.text = "Teano Game\nWASD muoviti · Mouse guarda · Shift corri · Space salta · Esc libera il mouse"
+	help.text = "Teano Game\nW/S accelera-frena · A/D sterza · Space freno a mano · Mouse guarda"
 	help.position = Vector2(12.0, 10.0)
 	help.add_theme_color_override("font_color", Color.WHITE)
 	help.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
@@ -102,18 +106,23 @@ func _setup_ui() -> void:
 	layer.add_child(_pos_label)
 
 
-func _spawn_player(data: Dictionary) -> void:
+func _spawn_car(data: Dictionary) -> void:
 	var best := Vector2.ZERO
+	var best_dir := Vector3.FORWARD
 	var best_dist := INF
 	for road in data.get("roads", []):
 		var t: String = road.get("t", "")
 		if t == "footway" or t == "path" or t == "steps":
 			continue
 		var p: Array = road.get("p", [])
-		for i in range(0, p.size(), 2):
+		for i in range(0, p.size() - 2, 2):
 			var v := Vector2(p[i], p[i + 1])
 			var d := v.length_squared()
 			if d < best_dist:
 				best_dist = d
 				best = v
-	player.position = Vector3(best.x, 0.5, best.y)
+				var dir := Vector3(p[i + 2] - p[i], 0.0, p[i + 3] - p[i + 1])
+				if dir.length_squared() > 0.0001:
+					best_dir = dir.normalized()
+	car.position = Vector3(best.x, 0.5, best.y)
+	car.rotation.y = atan2(-best_dir.x, -best_dir.z)
