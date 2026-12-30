@@ -3,6 +3,7 @@ extends Node3D
 
 const CityBuilder := preload("res://scripts/city_builder.gd")
 const TouchControls := preload("res://scripts/touch_controls.gd")
+const Landmarks := preload("res://scripts/landmarks.gd")
 
 @onready var car: CharacterBody3D = $Car
 
@@ -17,6 +18,10 @@ func _ready() -> void:
 		push_error("Impossibile caricare data/teano_data.json")
 		return
 	CityBuilder.build(self, data)
+	var landmarks_text := FileAccess.get_file_as_string("res://data/landmarks.json")
+	var landmarks_data = JSON.parse_string(landmarks_text)
+	if landmarks_data is Array:
+		Landmarks.build(self, landmarks_data)
 	_setup_ui()
 	_spawn_car(data)
 	var touch := TouchControls.new()
@@ -72,13 +77,13 @@ func _setup_ground() -> void:
 	body.name = "Ground"
 	var cs := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(2000.0, 1.0, 2000.0)
+	shape.size = Vector3(20000.0, 1.0, 20000.0)
 	cs.shape = shape
 	cs.position = Vector3(0.0, -0.5, 0.0)
 	body.add_child(cs)
 	var mi := MeshInstance3D.new()
 	var box := BoxMesh.new()
-	box.size = Vector3(2000.0, 1.0, 2000.0)
+	box.size = Vector3(20000.0, 1.0, 20000.0)
 	mi.mesh = box
 	mi.position = Vector3(0.0, -0.5, 0.0)
 	var mat := StandardMaterial3D.new()

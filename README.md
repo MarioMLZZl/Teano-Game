@@ -42,6 +42,25 @@ Su telefono è consigliata l'**orientazione orizzontale** e l'esportazione Andro
 - **Alberi** ai bordi delle strade (MultiMesh)
 - Nebbia atmosferica e cielo dinamico
 
+## Monumenti di Teano
+
+La città include modelli 3D semplificati dei monumenti reali (posizioni da OpenStreetMap):
+Cattedrale di San Clemente, Teatro Romano, Porta Roma, Basilica San Paride ad fontem,
+Santuario di Santa Reparata e altri. Ogni monumento ha un'etichetta con il nome.
+I modelli sono ispirati a foto di Wikimedia Commons.
+
+## Versione web (HTML)
+
+Esporta la preset **Web** con Godot: Progetto → Esporta → Web, oppure da terminale:
+
+```
+godot --headless --export-release "Web" build/index.html
+```
+
+Servi la cartella `build/` con un qualsiasi web server (es. `python3 -m http.server`)
+oppure attiva **GitHub Pages** sul repository. La build usa la variante *nothreads*,
+quindi non richiede intestazioni COOP/COEP speciali.
+
 ## Struttura
 
 - `scenes/Main.tscn` — scena principale
@@ -50,6 +69,8 @@ Su telefono è consigliata l'**orientazione orizzontale** e l'esportazione Andro
 - `scripts/main.gd` — ambiente, luce, nebbia, suolo, UI e spawn dell'auto
 - `scripts/city_builder.gd` — genera mesh di strade, marciapiedi, edifici e alberi
 - `scripts/touch_controls.gd` — joystick e pulsanti touch
+- `scripts/landmarks.gd` — modelli 3D dei monumenti
+- `data/landmarks.json` — posizioni dei monumenti
 - `shaders/` — shader di facciate e strade
 - `data/teano_data.json` — geometria della città in coordinate locali (1 unità = 1 metro)
 
