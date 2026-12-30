@@ -18,6 +18,19 @@ Le strade e gli edifici sono generati dai dati **OpenStreetMap**.
 | Space | Salta |
 | Esc | Libera il mouse (clic per catturarlo di nuovo) |
 
+## Comandi touch (telefono)
+
+L'interfaccia touch compare automaticamente al primo tocco dello schermo:
+
+|Zona | Azione |
+|-----|--------|
+| Metà sinistra | Joystick virtuale per muoversi |
+| Metà destra (swipe) | Gira lo sguardo / guarda intorno |
+| Pulsante SALTA | Salta |
+| Pulsante CORRI | Corri (tenere premuto) |
+
+Su telefono è consigliata l'**orientazione orizzontale** e l'esportazione Android con Godot.
+
 ## Struttura
 
 - `scenes/Main.tscn` — scena principale
