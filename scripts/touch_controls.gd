@@ -7,9 +7,10 @@ const JOY_RADIUS := 70.0
 const BUTTON_RADIUS := 52.0
 const LOOK_SENSITIVITY := 1.2
 
-var player: CharacterBody3D
+var player: Node
 
 var touch_active := false
+var driving := false
 var joystick_index := -1
 var joystick_origin := Vector2.ZERO
 var joystick_vec := Vector2.ZERO
@@ -48,7 +49,7 @@ func _on_touch(event: InputEventScreenTouch) -> void:
 	if event.pressed:
 		if event.position.distance_to(_jump_center()) <= BUTTON_RADIUS:
 			jump_index = event.index
-		elif event.position.distance_to(_sprint_center()) <= BUTTON_RADIUS:
+		elif not driving and event.position.distance_to(_sprint_center()) <= BUTTON_RADIUS:
 			sprint_index = event.index
 		elif event.position.x < get_viewport_rect().size.x * 0.35 and joystick_index == -1:
 			joystick_index = event.index
@@ -93,8 +94,9 @@ func _draw() -> void:
 	if joystick_index >= 0:
 		draw_circle(joystick_origin, JOY_RADIUS, Color(1.0, 1.0, 1.0, 0.15))
 		draw_circle(joystick_origin + joystick_vec * JOY_RADIUS, 30.0, Color(1.0, 1.0, 1.0, 0.45))
-	_draw_button(_sprint_center(), "CORRI")
-	_draw_button(_jump_center(), "SALTA")
+	if not driving:
+		_draw_button(_sprint_center(), "CORRI")
+	_draw_button(_jump_center(), "FRENO" if driving else "SALTA")
 
 
 func _draw_button(center: Vector2, text: String) -> void:

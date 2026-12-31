@@ -1,0 +1,65 @@
+[
+ {
+  "name": "Teatro Romano Teano",
+  "kind": "theater",
+  "big": false,
+  "x": 1411.22,
+  "z": 1538.52
+ },
+ {
+  "name": "Incontro Garibaldi e Vittorio Emanuele",
+  "kind": "monument",
+  "big": false,
+  "x": 798.83,
+  "z": 853.07
+ },
+ {
+  "name": "Ferriera Borbonica",
+  "kind": "ruins",
+  "big": false,
+  "x": -373.46,
+  "z": -553.01
+ },
+ {
+  "name": "Basilica San Paride ad fontem",
+  "kind": "church",
+  "big": false,
+  "x": 2036.69,
+  "z": 2399.61
+ },
+ {
+  "name": "Santuario di Santa Reparata",
+  "kind": "church",
+  "big": false,
+  "x": 472.64,
+  "z": 737.33
+ },
+ {
+  "name": "Chiesa Santa Maria di Costantinopoli",
+  "kind": "church",
+  "big": false,
+  "x": 408.88,
+  "z": -863.01
+ },
+ {
+  "name": "Chiesa di Maria SS. della Libera",
+  "kind": "church",
+  "big": false,
+  "x": 2755.1,
+  "z": -1834.73
+ },
+ {
+  "name": "Porta Roma",
+  "kind": "gate",
+  "big": false,
+  "x": 914.37,
+  "z": 947.98
+ },
+ {
+  "name": "Cattedrale di San Clemente",
+  "kind": "church",
+  "big": true,
+  "x": 808.27,
+  "z": 1251.32
+ }
+]

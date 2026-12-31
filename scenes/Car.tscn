@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/car.gd" id="1_car"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.8, 0.6, 4.2)
+
+[node name="Car" type="CharacterBody3D"]
+script = ExtResource("1_car")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="FL" type="Node3D" parent="."]
+position = Vector3(-0.85, 0.35, -1.35)
+
+[node name="FR" type="Node3D" parent="."]
+position = Vector3(0.85, 0.35, -1.35)
+
+[node name="RL" type="Node3D" parent="."]
+position = Vector3(-0.85, 0.35, 1.35)
+
+[node name="RR" type="Node3D" parent="."]
+position = Vector3(0.85, 0.35, 1.35)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+position = Vector3(0, 1.8, 7.5)
+current = true
