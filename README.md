@@ -61,6 +61,13 @@ Servi la cartella `build/` con un qualsiasi web server (es. `python3 -m http.ser
 oppure attiva **GitHub Pages** sul repository. La build usa la variante *nothreads*,
 quindi non richiede intestazioni COOP/COEP speciali.
 
+## Minimappa e spawn
+
+- In **alto a sinistra** c'è la minimappa con strade, isolati e monumenti;
+  il puntino rosso segue l'auto (generata da `tools/make_minimap.py`).
+- L'auto spawnna al **centro storico di Teano**, in piazza del monumento
+  Garibaldi-Vittorio Emanuele.
+
 ## Struttura
 
 - `scenes/Main.tscn` — scena principale
